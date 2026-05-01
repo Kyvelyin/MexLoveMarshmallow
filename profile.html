@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Player Profile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="profilePage">
+
+<!-- ========================= -->
+<!-- LOGIN WARNING POPUP -->
+<!-- ========================= -->
+<div id="authWarning" class="authWarning" style="display:none;">
+  <div class="authBox">
+    <h2>⚠ LOGIN REQUIRED</h2>
+    <p>Please login to view your profile</p>
+    <button onclick="goLogin()">Go to Login</button>
+  </div>
+</div>
+
+<!-- ========================= -->
+<!-- BACKGROUND -->
+<!-- ========================= -->
+<div class="howBackground"></div>
+
+<!-- ========================= -->
+<!-- NAV -->
+<!-- ========================= -->
+<nav class="gameHUD">
+
+<div class="hudLeft">
+<a href="index.html" class="hudLink">🏠 Home</a>
+<a href="levels.html" class="hudLink">🎮 Levels</a>
+<a href="howtoplay.html" class="hudLink">🎯 How To Play</a>
+</div>
+
+<div class="hudRight">
+🍡 MEX LOVES MARSHMALLOW
+</div>
+
+</nav>
+
+<!-- ========================= -->
+<!-- LOADING SCREEN -->
+<!-- ========================= -->
+<div id="loadingScreen">
+  <div class="loaderContainer">
+
+    <img src="images/wcat.gif" class="loaderCharacter">
+
+    <div class="loadingText">
+      Loading<span class="dots"></span>
+    </div>
+
+    <div class="loadingBar">
+      <div class="loadingProgress"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================= -->
+<!-- PROFILE PANEL -->
+<!-- ========================= -->
+<div class="profilePanel">
+
+<h1 class="profileTitle">Player Profile</h1>
+
+<div class="profileCard">
+
+<img id="profileImage" src="images/wcat.gif" class="profileCharacter">
+
+<div class="profileStats">
+
+<p><strong>Username:</strong> <span id="profileName">-</span></p>
+
+<p><strong>Highest Level:</strong> <span id="profileLevel">-</span></p>
+
+<p><strong>Character:</strong> <span id="profileCharacter">-</span></p>
+
+<p><strong>Theme:</strong> <span id="profileTheme">-</span></p>
+
+</div>
+
+</div>
+
+<a href="index.html" class="menuBtn">Back Home</a>
+
+</div>
+
+<audio id="clickSound" src="sounds/menuclick.mp3"></audio>
+
+<!-- ========================= -->
+<!-- FIREBASE SCRIPT -->
+<!-- ========================= -->
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+const loading = document.getElementById("loadingScreen");
+
+onAuthStateChanged(auth, async (user) => {
+
+  if(user){
+
+    document.getElementById("profileName").innerText = user.email;
+
+    const ref = doc(db, "users", user.uid);
+    const snap = await getDoc(ref);
+
+    if(snap.exists()){
+      const data = snap.data();
+
+      document.getElementById("profileLevel").innerText = data.unlockedLevel || 1;
+      document.getElementById("profileCharacter").innerText = data.character || "cat.gif";
+      document.getElementById("profileTheme").innerText = data.theme || "blue";
+
+      // 🔥 OPTIONAL: show character image
+      document.getElementById("profileImage").src = "images/" + (data.character || "cat.gif");
+    }
+
+    // hide loading
+    loading.style.display = "none";
+
+  } else {
+
+    // 🔥 SHOW LOGIN WARNING
+    loading.style.display = "none";
+    document.getElementById("authWarning").style.display = "flex";
+
+  }
+
+});
+
+</script>
+
+<!-- ========================= -->
+<!-- FUNCTIONS -->
+<!-- ========================= -->
+<script>
+
+function goLogin(){
+  window.location.href = "login.html";
+}
+
+</script>
+
+<script src="transition.js"></script>
+
+</body>
+</html>

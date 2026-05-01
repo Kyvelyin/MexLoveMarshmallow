@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mex Loves Marshmallow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="gamePage">
+
+  <!-- LOGIN WARNING POPUP -->
+  <div id="authWarning" class="authWarning">
+    <div class="authBox">
+      <h2>⚠ LOGIN REQUIRED</h2>
+      <p>Please login to play the game</p>
+      <button onclick="goLogin()">Go to Login</button>
+    </div>
+  </div>
+
+
+<script type="module">
+
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+window.goLogin = function(){
+  window.location.href = "login.html";
+};
+
+onAuthStateChanged(auth, (user) => {
+  if(!user){
+    document.getElementById("authWarning").style.display = "flex";
+  }
+});
+
+</script>
+
+<!-- Background UI -->
+<div class="howBackground"></div>
+
+<!-- GAME HUD -->
+<nav class="gameHUD">
+
+<div class="hudLeft">
+
+<a href="levels.html" class="hudLink">⬅ Levels</a>
+
+<div class="levelText">
+Level <span id="levelNumber">1</span>
+</div>
+
+</div>
+
+<div class="hudRight">
+🍡 MEX LOVES MARSHMALLOW 🍡
+</div>
+
+</nav>
+
+<!-- Game Controls -->
+<div class="gameControls">
+
+<button onclick="restartLevel()" class="controlBtn">🔄 Restart</button>
+
+<a href="index.html" class="controlBtn">🏠 Menu</a>
+
+</div>
+
+<!-- Game Canvas -->
+<div id="gameContainer" style="opacity:0;"></div>
+
+
+<!-- WIN SCREEN -->
+<div id="winScreen">
+
+    <div class="winBox">
+
+      <h1 class="winTitle">🎉 LEVEL COMPLETE 🎉</h1>
+
+      <p class="winSubtitle">You collected the marshmallow!</p>
+
+    <div class="winStars">
+      ⭐ ⭐ ⭐
+    </div>
+
+    <div class="winButtons">
+
+      <button onclick="nextLevel()" class="winBtn">
+      Next Level
+      </button>
+
+      <button onclick="restartLevel()" class="winBtn">
+      Restart
+      </button>
+
+      <a href="levels.html" class="winBtn">
+      Back To Levels
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- LOSE SCREEN -->
+<div id="loseScreen">
+
+  <div class="loseBox">
+
+  <h1 class="loseTitle">💀 YOU DIE!</h1>
+
+  <p class="loseSubtitle">Mex lost the marshmallow...</p>
+
+    <div class="loseButtons">
+
+    <button onclick="restartLevel()" class="winBtn">
+    Try Again
+    </button>
+
+    <a href="levels.html" class="winBtn">
+    Back To Levels
+    </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+<audio id="clickSound" src="sounds/menuclick.mp3"></audio>
+<audio id="jumpSound" src="sounds/jump.mp3"></audio>
+<audio id="winSound" src="sounds/win.mp3"></audio>
+<audio id="loseSound" src="sounds/lose.mp3"></audio>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script type="module" src="script.js"></script>
+
+<script>
+
+const urlParams = new URLSearchParams(window.location.search);
+const level = parseInt(urlParams.get("level")) || 1;
+
+const levelText = document.getElementById("levelNumber");
+
+if(levelText){
+  levelText.innerText = level;
+}
+
+</script>
+<script src="transition.js"></script>
+
+</body>
+</html>

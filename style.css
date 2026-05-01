@@ -1,0 +1,1591 @@
+/* ========================= */
+/* GAME NAV BAR */
+/* ========================= */
+.gameNav{
+position:absolute;
+top:20px;
+right:40px;
+z-index:10;
+}
+
+/* title */
+.navTitle{
+font-family:"PixelGame";
+font-size:40px;
+color:white;
+text-shadow:
+3px 3px 0 black,
+6px 6px 0 rgba(0,0,0,0.5);
+animation:titleBounce 2s ease-in-out infinite;
+background:rgba(0,0,0,0.3);
+padding:8px 20px;
+border-radius:10px;
+backdrop-filter:blur(6px);
+
+}
+
+/* -------------------------------------------------- */
+
+/* Login First Message Pop up */
+.authWarning{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.6);
+
+display:none;
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+}
+
+.authBox{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+
+padding:40px;
+border-radius:20px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,0.3);
+
+box-shadow:
+0 20px 40px rgba(0,0,0,0.4),
+0 0 25px rgba(255,255,255,0.15);
+}
+
+.authBox h2{
+font-family:"PixelGame";
+font-size:28px;
+color:white;
+margin-bottom:10px;
+}
+
+.authBox p{
+color:white;
+margin-bottom:20px;
+}
+
+.authBox button{
+font-family:"PixelGame";
+padding:10px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+
+background:linear-gradient(#ff4fd8,#ff3b3b);
+color:white;
+
+box-shadow:0 5px 0 #a00000;
+}
+
+/* MESSAGE BOX BACKGROUND */
+.messageBox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+
+display:none;
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+}
+
+/* BOX */
+.messageContent{
+background:linear-gradient(#ffffff,#eaeaea);
+padding:30px 40px;
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+
+animation:popIn 0.3s ease;
+}
+
+/* TEXT */
+.messageContent p{
+font-family:"PixelGame";
+font-size:18px;
+margin-bottom:20px;
+}
+
+/* BUTTON */
+.messageContent button{
+padding:10px 25px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+
+background:linear-gradient(#ff6ec7,#ff3d8b);
+color:white;
+font-family:"PixelGame";
+
+box-shadow:0 5px 0 #c2185b;
+}
+
+.messageContent button:active{
+transform:translateY(3px);
+box-shadow:0 2px 0 #c2185b;
+}
+
+/* ANIMATION */
+@keyframes popIn{
+0%{transform:scale(0.7);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+/*------------------------------------------------*/
+
+/* ========================= */
+/* GLOBAL GAME HUD */
+/* ========================= */
+.gameHUD{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+box-sizing:border-box;
+z-index:20;
+}
+
+/* center title */
+.hudCenter{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+font-family:"PixelGame";
+font-size:36px;
+color:white;
+text-shadow:
+3px 3px 0 black,
+6px 6px 0 rgba(0,0,0,0.5);
+animation:titleBounce 2s ease-in-out infinite;
+}
+
+
+/* auth buttons (right side) */
+.hudAuth{
+display:flex;
+gap:12px;
+align-items:center;
+}
+
+.hudAuth .hudLink{
+font-size:16px;
+padding:6px 12px;
+}
+
+/* left buttons */
+.hudLeft{
+display:flex;
+gap:20px;
+}
+
+/* link style */
+.hudLink{
+font-family:"PixelGame";
+font-size:18px;
+color:white;
+text-decoration:none;
+background:rgba(0,0,0,0.35);
+padding:8px 14px;
+border-radius:8px;
+transition:0.2s;
+}
+
+/* hover */
+.hudLink:hover{
+background:rgba(0,0,0,0.6);
+transform:translateY(-2px);
+}
+
+/* title */
+.hudRight{
+font-family:"PixelGame";
+font-size:36px;
+color:white;
+text-shadow:
+3px 3px 0 black,
+6px 6px 0 rgba(0,0,0,0.5);
+animation:titleBounce 2s ease-in-out infinite;
+}
+
+/*-------------------------------------------------*/
+
+/* ========================== */
+/* LOADING SCREEN */
+/* ========================== */
+#loadingScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+background:url("images/bg.png");
+background-size:cover;
+background-position:center;
+z-index:9999;
+}
+
+/* container */
+.loaderContainer{
+text-align:center;
+background:rgba(0,0,0,0.35);
+padding:50px;
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* character */
+.loaderCharacter{
+width:120px;
+margin-bottom:20px;
+animation:loaderFloat 2.5s ease-in-out infinite;
+}
+
+/* floating animation */
+
+@keyframes loaderFloat{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+
+}
+
+/* loading text */
+.loadingText{
+font-family:"PixelGame";
+font-size:26px;
+color:white;
+margin-bottom:20px;
+}
+
+/* animated dots */
+.dots::after{
+content:"";
+animation:dots 1.5s steps(4,end) infinite;
+}
+
+@keyframes dots{
+
+0%{content:""}
+25%{content:"."}
+50%{content:".."}
+75%{content:"..."}
+100%{content:""}
+
+}
+
+/* loading bar */
+.loadingBar{
+width:260px;
+height:16px;
+background:rgba(255,255,255,0.2);
+border-radius:10px;
+overflow:hidden;
+}
+
+/* progress */
+.loadingProgress{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff00cc,#ff4444);
+animation:loadBar 0.5s linear forwards;
+}
+
+@keyframes loadBar{
+
+from{width:0%}
+to{width:100%}
+
+}
+
+/* ---------------------- */
+/* MAIN MENU BACKGROUND */
+/* ---------------------- */
+body{
+margin:0;
+overflow:hidden;
+font-family:"PixelGame", sans-serif;
+font-smooth:never;
+-webkit-font-smoothing:none;
+}
+
+.menuScreen{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.menuBackground{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:url("images/menu_bg.gif");
+background-size:cover;
+background-position:center;
+z-index:-1;
+}
+
+.menuBackground::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.25);
+}
+
+
+/* ---------------------- */
+/* MENU PANEL */
+/* ---------------------- */
+.menuContainer{
+text-align:center;
+background:rgba(255,255,255,0.15);
+padding:25px 35px;
+border-radius:22px;
+width:360px;
+border:1px solid rgba(255,255,255,0.35);
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+box-shadow:
+0 20px 40px rgba(0,0,0,0.35),
+0 0 25px rgba(255,255,255,0.15);
+
+animation:menuFloat 4s ease-in-out infinite;
+z-index:2;
+}
+
+.menuContainer::before{
+content:"";
+position:absolute;
+inset:0;
+border-radius:22px;
+box-shadow:
+0 0 60px rgba(255,255,255,0.15);
+pointer-events:none;
+}
+
+@font-face{
+font-family:"PixelGame";
+src:url("fonts/pixelgame.otf") format("truetype");
+}
+
+/* GAME TITLE */
+.gameTitle{
+  font-size:50px;
+  font-weight:bold;
+  font-family:"PixelGame";
+  color:#333;
+  margin-bottom:20px;
+
+  text-shadow:
+    2px 2px 0px #ffffff,
+    4px 4px 0px rgba(0,0,0,0.2);
+
+  animation:titleBounce 2s ease-in-out infinite;
+}
+
+@keyframes titleBounce{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+  100%{transform:translateY(0)}
+}
+
+/* CHARACTER FLOAT */
+.menuCharacter{
+  width:150px;
+  margin-bottom:30px;
+
+  animation:characterFloat 3s ease-in-out infinite;
+}
+
+@keyframes characterFloat{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+  100%{transform:translateY(0)}
+}
+
+/* MENU BUTTONS */
+.menuButtons{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.menuBtn{
+display:inline-block;
+padding:12px 26px;
+background:linear-gradient(#e607c8,hsla(0, 90%, 50%, 0.778));
+border-radius:12px;
+text-decoration:none;
+color:#333;
+font-size:25px;
+font-weight:bold;
+font-family:"PixelGame";
+box-shadow:0 6px 0 #d40000;
+transition:all 0.2s ease;
+border:none;
+cursor:pointer;
+}
+
+.menuBtn:hover{
+transform:translateY(-4px) scale(1.05);
+box-shadow:
+0 10px 18px rgba(0,0,0,0.25),
+0 0 12px #47a3ff,
+0 0 25px #23021ca4;
+
+}
+
+
+/* FLOATING MARSHMALLOW */
+.mallow{
+position:absolute;
+width:80px;
+opacity:0.9;
+
+z-index:5;
+pointer-events:none;
+}
+
+.m1{
+  left:10%;
+  bottom:-100px;
+  width:70px;
+  animation:floatUp 10s linear infinite;
+}
+
+.m2{
+  left:50%;
+  bottom:-120px;
+  width:90px;
+  animation:floatUp 12s linear infinite;
+}
+
+.m3{
+  left:80%;
+  bottom:-90px;
+  width:60px;
+  animation:floatUp 9s linear infinite;
+}
+
+.m4{
+left:20%;
+bottom:-140px;
+width:80px;
+animation:floatUp 11s linear infinite;
+}
+
+.m5{
+left:35%;
+bottom:-110px;
+width:75px;
+animation:floatUp 13s linear infinite;
+}
+
+.m6{
+left:60%;
+bottom:-130px;
+width:95px;
+animation:floatUp 10s linear infinite;
+}
+
+.m7{
+left:75%;
+bottom:-150px;
+width:65px;
+animation:floatUp 14s linear infinite;
+}
+
+.m8{
+left:90%;
+bottom:-100px;
+width:80px;
+animation:floatUp 12s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-900px);
+    opacity:0;
+  }
+}
+
+/* CLOUDS */
+.cloud{
+position:absolute;
+background-repeat:no-repeat;
+background-size:contain;
+image-rendering:pixelated;
+opacity:0.9;
+}
+
+.c1{
+background-image:url("images/cloud1.png");
+width:160px;
+height:80px;
+
+top:40px;
+left:-150px;
+
+animation:cloudMove 50s linear infinite;
+}
+
+.c2{
+background-image:url("images/cloud2.png");
+width:240px;
+height:140px;
+
+top:120px;
+left:-500px;
+
+animation:cloudMove 80s linear infinite;
+}
+
+.c3{
+background-image:url("images/cloud3.png");
+width:110px;
+height:60px;
+
+top:10px;
+left:-300px;
+
+animation:cloudMove 45s linear infinite;
+}
+
+.c4{
+background-image:url("images/cloud4.png");
+width:180px;
+height:100px;
+
+top:200px;
+left:-700px;
+
+animation:cloudMove 70s linear infinite;
+}
+
+.c5{
+background-image:url("images/cloud5.png");
+width:170px;
+height:95px;
+
+top:260px;
+left:-900px;
+
+animation:cloudMove 65s linear infinite;
+}
+
+.c6{
+background-image:url("images/cloud6.png");
+width:260px;
+height:140px;
+
+top:80px;
+left:-1100px;
+
+animation:cloudMove 90s linear infinite;
+}
+
+.c7{
+background-image:url("images/cloud7.png");
+width:150px;
+height:80px;
+
+top:160px;
+left:-1300px;
+
+animation:cloudMove 60s linear infinite;
+}
+
+@keyframes cloudMove{
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(2600px);
+}
+}
+
+/*-----------------------------------*/
+
+/* ======================== */
+/* LEVEL SELECT PAGE */
+/* ======================== */
+.levelPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:"PixelGame";
+}
+
+/* panel */
+.levelPanel{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:20px;
+width:520px;
+text-align:center;
+box-shadow:
+0 20px 40px rgba(0,0,0,0.35),
+0 0 25px rgba(255,255,255,0.15);
+
+}
+
+/* title */
+.levelTitle{
+font-size:45px;
+color:white;
+margin-bottom:30px;
+text-shadow:
+2px 2px 0 black,
+4px 4px 0 rgba(0,0,0,0.5);
+}
+
+
+/* GRID */
+.levelGrid{
+display:grid;
+grid-template-columns:repeat(5,80px);
+gap:20px;
+justify-content:center;
+margin-bottom:30px;
+}
+
+/* LEVEL BUTTON */
+.levelBtn{
+width:80px;
+height:80px;
+border:none;
+border-radius:15px;
+font-family:"PixelGame";
+font-size:22px;
+color:white;
+background:linear-gradient(#ff4fd8,#ff3b3b);
+cursor:pointer;
+box-shadow:
+0 6px 0 #a00000;
+transition:0.2s;
+}
+
+/* hover */
+.levelBtn:hover{
+transform:translateY(-5px);
+box-shadow:
+0 12px 20px rgba(0,0,0,0.4);
+}
+
+/* click */
+.levelBtn:active{
+transform:translateY(3px);
+box-shadow:
+0 2px 0 #a00000;
+}
+
+
+/* LOCKED LEVEL */
+.locked{
+background:#555;
+box-shadow:none;
+cursor:not-allowed;
+color:#bbb;
+}
+
+/*-----------------------------------*/
+
+/* ========================= */
+/* GAME PAGE UI */
+/* ========================= */
+.gamePage{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+font-family:"PixelGame";
+}
+
+/* game controls */
+.gameControls{
+position:absolute;
+top:70px;
+display:flex;
+gap:20px;
+z-index:20;
+
+}
+
+/* buttons */
+.controlBtn{
+font-family:"PixelGame";
+font-size:16px;
+background:rgba(0,0,0,0.35);
+color:white;
+padding:10px 18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.controlBtn:hover{
+background:rgba(0,0,0,0.6);
+transform:translateY(-2px);
+}
+
+/* game canvas */
+canvas{
+border-radius:18px;
+image-rendering:pixelated;
+}
+
+#gameContainer{
+width:1000px;
+height:600px;
+margin-top:120px;
+border-radius:20px;
+overflow:hidden;
+
+/* background:rgba(255,255,255,0.05); */
+
+border:2px solid rgba(255,255,255,0.25);
+backdrop-filter:blur(4px);
+
+box-shadow:
+0 25px 60px rgba(0,0,0,0.6),
+0 0 30px rgba(255,255,255,0.1);
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+#gameContainer::before{
+
+content:"";
+position:absolute;
+width:1020px;
+height:620px;
+border-radius:24px;
+pointer-events:none;
+box-shadow:
+0 0 80px rgba(255,200,0,0.25);
+}
+
+#gameContainer::after{
+
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+border-radius:20px;
+border:3px solid rgba(255,255,255,0.1);
+pointer-events:none;
+}
+
+/* ---------------------- */
+/* WIN SCREEN */
+/* ---------------------- */
+.levelText{
+font-size: 25px;
+color: #2b0202;
+padding-top: 20px;
+animation:characterFloat 3s ease-in-out infinite;
+}
+
+@keyframes characterFloat{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+  100%{transform:translateY(0)}
+}
+
+#winScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+/* lighter overlay so game still visible */
+background:rgba(0,0,0,0.35);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+#winScreen.show{
+display:flex;
+}
+
+/* WIN BOX */
+.winBox{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:50px 60px;
+border-radius:22px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.35);
+box-shadow:
+0 20px 40px rgba(0,0,0,0.4),
+0 0 25px rgba(255,255,255,0.15);
+animation:winPop 0.45s ease;
+}
+
+
+/* TITLE */
+.winTitle{
+font-family:"PixelGame";
+font-size:42px;
+background:linear-gradient(
+90deg,
+#ffcc00,
+#ff7a00,
+#ff00cc,
+#7a5cff
+);
+
+-webkit-background-clip:text;
+background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+margin-bottom:10px;
+
+text-shadow:
+2px 2px 0 rgba(0,0,0,0.4);
+
+animation:winTitleGlow 2s infinite alternate;
+}
+
+@keyframes winTitleGlow{
+
+0%{
+filter:drop-shadow(0 0 5px rgba(255,200,0,0.6));
+}
+
+100%{
+filter:drop-shadow(0 0 12px rgba(255,0,200,0.8));
+}
+
+}
+
+
+/* SUBTITLE */
+.winSubtitle{
+font-family:"PixelGame";
+font-size:18px;
+background:linear-gradient(
+90deg,
+#ffffff,
+#ffd86b,
+#ff9be8
+);
+
+-webkit-background-clip:text;
+background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+margin-bottom:20px;
+}
+
+/* STARS */
+.winStars{
+font-size:30px;
+margin-bottom:30px;
+animation:starPulse 1.5s infinite;
+}
+
+
+/* BUTTON GROUP */
+.winButtons{
+display:flex;
+gap:20px;
+justify-content:center;
+}
+
+
+/* BUTTON STYLE */
+.winBtn{
+font-family:"PixelGame";
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:linear-gradient(#1bc0e5,#ff47f6);
+color:#222;
+box-shadow:0 6px 0 #d40007;
+transition:0.2s;
+text-decoration:none;
+}
+
+
+/* hover */
+.winBtn:hover{
+transform:translateY(-4px);
+box-shadow:
+0 10px 18px rgba(0,0,0,0.35);
+}
+
+
+/* click */
+.winBtn:active{
+transform:translateY(3px);
+box-shadow:0 2px 0 #d48a00;
+}
+
+/* ANIMATIONS */
+@keyframes winPop{
+
+0%{
+transform:scale(0.7);
+opacity:0;
+}
+
+100%{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+@keyframes starPulse{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+/*------------------------------------*/
+
+/* ---------------------- */
+/* LOSE SCREEN */
+/* ---------------------- */
+
+#loseScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.4);
+
+display:none;
+justify-content:center;
+align-items:center;
+
+z-index:999;
+}
+
+#loseScreen.show{
+display:flex;
+}
+
+.loseBox{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+
+padding:50px 60px;
+border-radius:22px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,0.35);
+
+box-shadow:
+0 20px 40px rgba(0,0,0,0.4),
+0 0 25px rgba(255,255,255,0.15);
+}
+
+.loseTitle{
+font-size:40px;
+color:#0a0101;
+margin-bottom:15px;
+}
+
+.loseSubtitle{
+margin-bottom:25px;
+
+font-family:"PixelGame";
+font-size:18px;
+background:linear-gradient(
+90deg,
+#ef0808,
+#5c0405,
+#13010f);
+
+-webkit-background-clip:text;
+background-clip:text;
+
+-webkit-text-fill-color:transparent;
+}
+
+.loseButtons{
+display:flex;
+gap:20px;
+justify-content:center;
+}
+
+/*-----------------------------------*/
+
+.characterPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:"PixelGame";
+}
+
+.characterPanel{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:20px;
+width:520px;
+text-align:center;
+box-shadow:
+0 20px 40px rgba(0,0,0,0.35),
+0 0 25px rgba(255,255,255,0.15);
+}
+
+.characterTitle{
+font-size:45px;
+color:white;
+margin-bottom:30px;
+text-shadow:
+2px 2px 0 black,
+4px 4px 0 rgba(0,0,0,0.5);
+}
+
+.characterGrid{
+display:flex;
+gap:40px;
+justify-content:center;
+margin-bottom:30px;
+}
+
+.characterCard{
+background:rgba(255,255,255,0.2);
+padding:20px;
+border-radius:15px;
+cursor:pointer;
+transition:0.25s;
+box-shadow:
+0 10px 20px rgba(0,0,0,0.35);
+}
+
+.characterCard:hover{
+transform:translateY(-8px) scale(1.08);
+box-shadow:
+0 20px 30px rgba(0,0,0,0.4);
+}
+
+.characterCard img{
+width:120px;
+image-rendering:pixelated;
+}
+
+.characterCard p{
+color:white;
+margin-top:10px;
+font-size:20px;
+}
+
+/*--------------------------------*/
+
+/* ======================== */
+/* THEME PAGE */
+/* ======================== */
+.themePage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:"PixelGame";
+}
+
+/* panel */
+.themePanel{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:20px;
+width:500px;
+text-align:center;
+margin-top:120px;
+box-shadow:
+0 20px 40px rgba(0,0,0,0.35),
+0 0 25px rgba(255,255,255,0.15);
+}
+
+/* title */
+.themeTitle{
+font-size:45px;
+color:white;
+margin-bottom:30px;
+text-shadow:
+2px 2px 0 black,
+4px 4px 0 rgba(0,0,0,0.5);
+
+}
+
+/* theme grid */
+.themeGrid{
+display:flex;
+gap:30px;
+justify-content:center;
+margin-bottom:30px;
+}
+
+/* cards */
+.themeCard{
+width:180px;
+padding:25px;
+border-radius:15px;
+cursor:pointer;
+color:white;
+transition:0.25s;
+box-shadow:
+0 10px 20px rgba(0,0,0,0.35);
+}
+
+/* hover effect */
+.themeCard:hover{
+transform:translateY(-8px) scale(1.05);
+box-shadow:
+0 20px 30px rgba(0,0,0,0.4);
+}
+
+.blueTheme{
+background:linear-gradient(#4fa9ff,#0077ff);
+}
+
+.pinkTheme{
+background:linear-gradient(#ff7ab6,#ff2f92);
+}
+
+/* SAVE NOTIFICATION */
+.saveNotice{
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%) translateY(20px);
+
+background:linear-gradient(#00ffcc,#00c3ff);
+color:#003;
+
+padding:12px 24px;
+border-radius:12px;
+
+font-family:"PixelGame";
+font-size:18px;
+
+opacity:0;
+pointer-events:none;
+
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+
+transition:0.4s;
+z-index:9999;
+}
+
+/* show animation */
+.saveNotice.show{
+opacity:1;
+transform:translateX(-50%) translateY(0);
+}
+
+/* Go to Login Message Box */
+.messageActions{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:15px;
+}
+
+/* LOGIN BUTTON */
+.loginBtn{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+
+background:linear-gradient(#00ffcc,#00c3ff);
+color:#003;
+font-family:"PixelGame";
+
+box-shadow:0 5px 0 #0097a7;
+}
+
+.loginBtn:active{
+transform:translateY(3px);
+box-shadow:0 2px 0 #0097a7;
+}
+
+/* CLOSE BUTTON */
+.closeBtn{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+
+background:linear-gradient(#ff6ec7,#ff3d8b);
+color:white;
+font-family:"PixelGame";
+
+box-shadow:0 5px 0 #c2185b;
+}
+
+.closeBtn:active{
+transform:translateY(3px);
+box-shadow:0 2px 0 #c2185b;
+}
+
+/*--------------------------------*/
+
+/* ---------------------- */
+/* HOW TO PLAY PAGE */
+/* ---------------------- */
+
+.howPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+font-family:"PixelGame";
+}
+
+.howBackground{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:url("images/bg.png");
+background-size:cover;
+background-position:center;
+z-index:-1;
+}
+
+.howPanel{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+padding:40px 50px;
+margin-top:120px;
+border-radius:20px;
+width:600px;
+text-align:center;
+box-shadow:
+0 20px 40px rgba(0,0,0,0.35),
+0 0 25px rgba(255,255,255,0.15);
+}
+
+.howTitle{
+font-size:50px;
+margin-bottom:30px;
+color:white;
+text-shadow:
+2px 2px 0px black,
+4px 4px 0px rgba(0,0,0,0.5);
+}
+
+.controlGrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+margin-bottom:30px;
+}
+
+.controlCard{
+background:rgba(0,0,0,0.35);
+padding:20px;
+border-radius:15px;
+color:white;
+font-size:20px;
+box-shadow:0 6px 0 rgba(0,0,0,0.5);
+transition:0.2s;
+}
+
+.controlCard span{
+font-size:35px;
+display:block;
+margin-bottom:10px;
+}
+
+.controlCard:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 20px rgba(0,0,0,0.4);
+}
+
+/*----------------------------------*/
+
+/* ===================== */
+/* PROFILE PAGE */
+/* ===================== */
+.profilePage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:"PixelGame";
+}
+
+/* panel */
+.profilePanel{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+padding:40px 50px;
+border-radius:20px;
+width:520px;
+text-align:center;
+margin-top:120px;
+box-shadow:
+0 20px 40px rgba(0,0,0,0.35),
+0 0 25px rgba(255,255,255,0.15);
+}
+
+/* title */
+.profileTitle{
+font-size:45px;
+color:white;
+margin-bottom:30px;
+text-shadow:
+2px 2px 0 black,
+4px 4px 0 rgba(0,0,0,0.5);
+}
+
+/* profile layout */
+.profileCard{
+display:flex;
+align-items:center;
+gap:30px;
+justify-content:center;
+margin-bottom:25px;
+}
+
+/* character */
+.profileCharacter{
+width:120px;
+animation:characterFloat 3s ease-in-out infinite;
+}
+
+/* stats */
+.profileStats{
+text-align:left;
+color:white;
+font-size:20px;
+}
+
+.profileStats p{
+margin:10px 0;
+
+}
+
+/*----------------------------------*/
+
+/* ============================= */
+/* AUTH PAGES (LOGIN / SIGNUP) */
+/* ============================= */
+
+.authPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:"PixelGame";
+overflow:hidden;
+}
+
+/* Background (same as How To Play) */
+.authBackground{
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:url("images/bg.png");
+background-size:cover;
+background-position:center;
+
+z-index:-1;
+}
+
+/* Login / Signup Panel */
+.authPanel{
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+
+padding:40px 50px;
+
+border-radius:20px;
+width:360px;
+text-align:center;
+box-shadow:
+0 20px 40px rgba(0,0,0,0.35),
+0 0 25px rgba(255,255,255,0.15);
+
+animation:menuFloat 4s ease-in-out infinite;
+}
+
+/* Title */
+.authTitle{
+
+font-size:45px;
+
+color:white;
+
+margin-bottom:30px;
+
+font-family:"PixelGame";
+
+text-shadow:
+2px 2px 0 black,
+4px 4px 0 rgba(0,0,0,0.5);
+}
+
+/* Inputs */
+.authInput{
+
+width:100%;
+
+padding:12px;
+
+margin-bottom:15px;
+
+border:none;
+
+border-radius:8px;
+
+font-family:"PixelGame";
+
+font-size:18px;
+
+outline:none;
+
+background:rgba(255,255,255,0.9);
+
+transition:0.2s;
+}
+
+/* Input focus glow */
+.authInput:focus{
+
+box-shadow:0 0 10px #47a3ff;
+}
+
+/* Bottom text */
+.authText{
+
+margin-top:15px;
+
+color:white;
+
+font-size:16px;
+}
+
+.authText a{
+
+color:#ffd86b;
+
+text-decoration:none;
+
+font-weight:bold;
+}
+
+.authText a:hover{
+
+text-decoration:underline;
+}
+
+/* ============================= */
+/* AUTH CHARACTER + SPEECH */
+/* ============================= */
+
+.authCharacterBox{
+position:absolute;
+left:18%;
+display:flex;
+flex-direction:column;
+align-items:center;
+z-index:3;
+}
+
+/* character */
+.authCharacter{
+width:160px;
+animation:authFloat 3s ease-in-out infinite;
+}
+
+/* floating animation */
+
+@keyframes authFloat{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+
+}
+
+/* speech bubble */
+.speechBubble{
+background:white;
+padding:10px 16px;
+border-radius:10px;
+font-family:"PixelGame";
+font-size:16px;
+margin-bottom:10px;
+box-shadow:0 6px 0 rgba(0,0,0,0.4);
+position:relative;
+}
+
+/* speech triangle */
+.speechBubble::after{
+content:"";
+position:absolute;
+bottom:-10px;
+left:50%;
+transform:translateX(-50%);
+border-width:10px;
+border-style:solid;
+border-color:white transparent transparent transparent;
+}
+
+/*-------------------------------------*/

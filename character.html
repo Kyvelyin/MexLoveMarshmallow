@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Choose Character</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="characterPage">
+
+<!-- Background -->
+<div class="howBackground"></div>
+
+<!-- Loading Screen -->
+<div id="loadingScreen">
+
+  <div class="loaderContainer">
+
+    <img src="images/wcat.gif" class="loaderCharacter">
+
+    <div class="loadingText">
+      Loading<span class="dots"></span>
+    </div>
+
+    <div class="loadingBar">
+      <div class="loadingProgress"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Game HUD -->
+<nav class="gameHUD">
+
+<div class="hudLeft">
+<a href="index.html" class="hudLink">🏠 Home</a>
+<a href="profile.html" class="hudLink">👤 Profile</a>
+<a href="levels.html" class="hudLink">🎮 Levels</a>
+</div>
+
+<div class="hudRight">
+🍡 MEX LOVES MARSHMALLOW 🍡
+</div>
+
+</nav>
+
+<!-- Character Panel -->
+<div class="characterPanel">
+
+<h1 class="characterTitle">Choose Character</h1>
+
+<div class="characterGrid">
+
+<div class="characterCard" onclick="setCharacter('cat.gif')">
+
+<img src="images/cat.gif">
+
+<p>Cat</p>
+
+</div>
+
+<div class="characterCard" onclick="setCharacter('dog.gif')">
+
+<img src="images/dog.gif">
+
+<p>Dog</p>
+
+</div>
+
+</div>
+
+<a href="index.html" class="menuBtn">Back Home</a>
+
+</div>
+
+<div id="saveNotice" class="saveNotice">
+  ✔ Saved!
+</div>
+
+<div id="messageBox" class="messageBox">
+  <div class="messageContent">
+    <p id="messageText"></p>
+
+    <div class="messageActions">
+      <button onclick="goLogin()" class="loginBtn">Go Login</button>
+      <button onclick="closeMessage()" class="closeBtn">Close</button>
+    </div>
+
+  </div>
+</div>
+
+<audio id="clickSound" src="sounds/menuclick.mp3"></audio>
+
+<script type="module" src="menu.js"></script>
+<script src="transition.js"></script>
+
+</body>
+</html>

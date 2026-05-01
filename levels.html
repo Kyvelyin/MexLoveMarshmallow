@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select Level</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="levelPage">
+
+  <!-- LOGIN WARNING POPUP -->
+  <div id="authWarning" class="authWarning">
+    <div class="authBox">
+      <h2>⚠ LOGIN REQUIRED</h2>
+      <p>Please login to play the game</p>
+      <button onclick="goLogin()">Go to Login</button>
+    </div>
+  </div>
+
+<script type="module">
+
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+window.goLogin = function(){
+  window.location.href = "login.html";
+};
+
+onAuthStateChanged(auth, (user) => {
+  if(!user){
+    document.getElementById("authWarning").style.display = "flex";
+  }
+});
+
+</script>
+
+<div class="howBackground"></div>
+
+<nav class="gameHUD">
+
+<div class="hudLeft">
+<a href="index.html" class="hudLink">🏠 Home</a>
+<a href="profile.html" class="hudLink">👤 Profile</a>
+<a href="theme.html" class="hudLink">🌈 Theme</a>
+<a href="character.html" class="hudLink">🦄 Character</a>
+</div>
+
+<div class="hudRight">
+🍡 MEX LOVES MARSHMALLOW 🍡
+</div>
+
+</nav>
+
+<div id="loadingScreen">
+  <div class="loaderContainer">
+
+  <img src="images/wcat.gif" class="loaderCharacter">
+
+    <div class="loadingText">
+      Loading<span class="dots"></span>
+    </div>
+
+    <div class="loadingBar">
+      <div class="loadingProgress"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="levelPanel">
+
+<h1 class="levelTitle">Select Level</h1>
+
+<div id="levelsContainer" class="levelGrid"></div>
+
+<a href="index.html" class="menuBtn">Back Home</a>
+
+</div>
+
+<audio id="clickSound" src="sounds/menuclick.mp3"></audio>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } 
+from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+import { doc, getDoc } 
+from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+const container = document.getElementById("levelsContainer");
+
+onAuthStateChanged(auth, async (user) => {
+
+  if(!user) return;
+
+  let unlockedLevel = 1;
+
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+
+  if(snap.exists()){
+    unlockedLevel = snap.data().unlockedLevel || 1;
+  }
+
+  container.innerHTML = "";
+
+  for(let i=1;i<=10;i++){
+
+    const btn = document.createElement("button");
+    btn.classList.add("levelBtn");
+
+    if(i <= unlockedLevel){
+
+      btn.innerHTML = "⭐<br>"+i;
+
+      btn.onclick = ()=>{
+        window.location.href="game.html?level="+i;
+      };
+
+    }else{
+
+      btn.innerHTML = "🔒";
+      btn.disabled = true;
+      btn.classList.add("locked");
+
+    }
+
+    container.appendChild(btn);
+  }
+
+});
+
+</script>
+
+<script src="transition.js"></script>
+
+</body>
+</html>

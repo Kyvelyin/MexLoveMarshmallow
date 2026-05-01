@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign Up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="authPage">
+
+<nav class="gameNav">
+
+<div class="navTitle">
+🍡 MEX LOVES MARSHMALLOW 🍡
+</div>
+
+</nav>
+
+<div class="authBackground"></div>
+
+<!-- Character + Speech -->
+<div class="authCharacterBox">
+
+<img src="images/wcat.gif" class="authCharacter">
+
+<div class="speechBubble">
+Login To Play! 👾
+</div>
+
+</div>
+
+<div class="authPanel">
+
+<h1 class="authTitle">Create Account</h1>
+
+<input id="newUser" class="authInput" type="email" placeholder="Email">
+
+<input id="newPass" class="authInput" type="password" placeholder="Password">
+
+<button onclick="signup()" class="menuBtn">Sign Up</button>
+
+<p class="authText">
+Already have an account? <a href="login.html">Login</a>
+</p>
+
+</div>
+
+<div id="messageBox" class="messageBox">
+  <div class="messageContent">
+    <p id="messageText"></p>
+    <button onclick="closeMessage()">OK</button>
+  </div>
+</div>
+
+<script type="module" src="auth.js"></script>
+
+</body>
+</html>

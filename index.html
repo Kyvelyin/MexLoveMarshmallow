@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mex Loves Marshmallow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="menuScreen">
+
+<!-- NAVIGATION BAR -->
+<nav class="gameHUD">
+
+<div class="hudLeft">
+
+<a href="index.html" class="hudLink">🏠 Home</a>
+<a href="levels.html" class="hudLink">🎮 Levels</a>
+<a href="profile.html" class="hudLink">👤 Profile</a>
+<a href="howtoplay.html" class="hudLink">❓ How To Play</a>
+
+</div>
+
+<div class="hudCenter">
+🍡 MEX LOVES MARSHMALLOW 🍡
+</div>
+
+<div class="hudAuth" id="authButtons">
+</div>
+
+</nav>
+
+<!-- BACKGROUND -->
+<div class="menuBackground"></div>
+
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+
+<div class="loaderContainer">
+
+<img src="images/wcat.gif" class="loaderCharacter">
+
+<div class="loadingText">
+Loading<span class="dots"></span>
+</div>
+
+<div class="loadingBar">
+<div class="loadingProgress"></div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CLOUDS -->
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+<div class="cloud c4"></div>
+<div class="cloud c5"></div>
+<div class="cloud c6"></div>
+<div class="cloud c7"></div>
+
+
+<!-- FLOATING MARSHMALLOWS -->
+<img src="images/marshmallow.gif" class="mallow m1">
+<img src="images/marshmallow.gif" class="mallow m2">
+<img src="images/marshmallow.gif" class="mallow m3">
+<img src="images/marshmallow.gif" class="mallow m4">
+<img src="images/marshmallow.gif" class="mallow m5">
+<img src="images/marshmallow.gif" class="mallow m6">
+<img src="images/marshmallow.gif" class="mallow m7">
+<img src="images/marshmallow.gif" class="mallow m8">
+
+
+<!-- MAIN MENU PANEL -->
+<div class="menuContainer">
+
+<h1 class="gameTitle">Mex Loves Marshmallow</h1>
+
+<p id="welcomeUser">Welcome Player 👾</p>
+
+<img src="images/wcat.gif" class="menuCharacter">
+
+<div class="menuButtons">
+
+<a href="levels.html" class="menuBtn">Start Game</a>
+
+<a href="theme.html" class="menuBtn">Choose Theme</a>
+
+<a href="character.html" class="menuBtn">Choose Character</a>
+
+</div>
+
+</div>
+
+
+<!-- CLICK SOUND -->
+<audio id="clickSound" src="sounds/menuclick.mp3"></audio>
+
+
+<script type="module">
+
+import { auth } from "./firebase.js";
+import { onAuthStateChanged, signOut } 
+from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+const authDiv = document.getElementById("authButtons");
+
+onAuthStateChanged(auth, (user) => {
+
+  if(user){
+
+    document.getElementById("welcomeUser").innerText =
+    "Welcome " + user.email + " 👾";
+
+    authDiv.innerHTML = `
+      <span>👾 ${user.email}</span>
+      <button id="logoutBtn" class="controlBtn">Logout</button>
+    `;
+
+    document.getElementById("logoutBtn").onclick = () => {
+      signOut(auth);
+    };
+
+  }else{
+
+    authDiv.innerHTML = `
+      <a href="login.html" class="hudLink">Login</a>
+      <a href="signup.html" class="hudLink">Sign Up</a>
+    `;
+  }
+
+});
+
+
+/* ===========================
+MENU BUTTON SOUND
+=========================== */
+
+const buttons = document.querySelectorAll(".menuBtn");
+const sound = document.getElementById("clickSound");
+
+buttons.forEach(btn => {
+
+btn.addEventListener("click", function(event){
+
+if(this.tagName === "A"){
+
+event.preventDefault();
+
+sound.currentTime = 0;
+sound.play();
+
+const link = this.href;
+
+setTimeout(()=>{
+window.location.href = link;
+},340);
+
+}
+
+});
+
+});
+
+</script>
+
+
+<script src="transition.js"></script>
+
+</body>
+</html>
